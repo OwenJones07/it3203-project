@@ -6,6 +6,8 @@
   <title>References | Understanding Information Technology</title>
   <!-- Link to the single shared stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Single shared script: mobile menu on every page, plus the quiz logic on quiz.html. defer waits until the HTML is loaded. -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -16,6 +18,8 @@
 
 <!-- Main menu: identical on every page -->
 <nav>
+  <!-- Menu button: only visible on small screens (see styles.css). script.js opens and closes the list. -->
+  <button class="nav-toggle" aria-expanded="false">Menu</button>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="what-is-it.html">What Is IT?</a></li>
@@ -29,9 +33,13 @@
 
 <main>
 
-  <!-- Sources used for the research -->
+  <!-- Sources used for the research (alphabetical by author) -->
   <h2>Works Cited</h2>
-  <ul>
+  <ul class="works-cited">
+    <li>
+      ACM and IEEE Computer Society. "Information Technology Curricula 2017." ACM,
+      <a href="https://www.acm.org/binaries/content/assets/education/curricula-recommendations/it2017.pdf">https://www.acm.org/binaries/content/assets/education/curricula-recommendations/it2017.pdf</a>.
+    </li>
     <li>
       Association for Computing Machinery. "Computing Disciplines &amp; Majors." ACM,
       <a href="https://www.acm.org/binaries/content/assets/education/computing-disciplines.pdf">https://www.acm.org/binaries/content/assets/education/computing-disciplines.pdf</a>.
@@ -39,11 +47,6 @@
     <li>
       IBM. "What Is Data Science?" IBM,
       <a href="https://www.ibm.com/think/topics/data-science">https://www.ibm.com/think/topics/data-science</a>.
-    </li>
-    <!-- New for Milestone 2 -->
-    <li>
-      ACM and IEEE Computer Society. "Information Technology Curricula 2017." ACM,
-      <a href="https://www.acm.org/binaries/content/assets/education/curricula-recommendations/it2017.pdf">https://www.acm.org/binaries/content/assets/education/curricula-recommendations/it2017.pdf</a>.
     </li>
     <li>
       U.S. Bureau of Labor Statistics. "Computer and Information Technology Occupations." Occupational Outlook Handbook,
@@ -53,12 +56,11 @@
 
   <!-- Helpful places to keep learning. Open each link to confirm it works. -->
   <h2>Learning Resources</h2>
-  <ul>
+  <ul class="resource-list">
     <li><a href="https://www.acm.org/">ACM</a> - the professional society behind the computing disciplines described in this project</li>
     <li><a href="https://www.computer.org/">IEEE Computer Society</a> - articles and learning material about computing fields</li>
     <li><a href="https://www.comptia.org/">CompTIA</a> - well-known entry-level IT certifications such as A+ and Network+</li>
     <li><a href="https://developer.mozilla.org/">MDN Web Docs</a> - a reference for the HTML and CSS used to build this site</li>
-    <!-- New for Milestone 2 -->
     <li><a href="https://www.nist.gov/cybersecurity">NIST Cybersecurity</a> - U.S. government guidance and standards on keeping systems and data secure</li>
     <li><a href="https://learn.microsoft.com/training/">Microsoft Learn</a> - free, hands-on training paths for IT topics such as cloud, networking, and administration</li>
   </ul>
