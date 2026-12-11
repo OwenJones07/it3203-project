@@ -1,9 +1,7 @@
 /* script.js - site-wide JavaScript (Milestone 2)
-   (CHANGED: renamed from quiz.js. It now holds the mobile menu code for every page
-   plus the quiz code, which only runs on quiz.html.)
-   Search for "NEW" or "CHANGED" to find every edit made for Milestone 2. */
+   Holds the mobile menu code for every page plus the quiz code, which only runs on quiz.html. */
 
-/* ---------- Mobile menu ---------- */
+/* ---------- Mobile menu (runs on every page) ---------- */
 // Opens and closes the menu when the Menu button is pressed on small screens.
 // The "if" check keeps this safe on any page that doesn't have the button.
 const toggle = document.querySelector(".nav-toggle");
@@ -115,7 +113,7 @@ function tick() {
   }
 }
 
-// CHANGED: only start the timer on the quiz page, and show 10:00 right away.
+// Only start the timer on the quiz page, and show 10:00 right away.
 if (form) {
   timeLeftEl.textContent = formatTime(TIME_LIMIT_SECONDS);
   timerId = setInterval(tick, 1000);
@@ -218,6 +216,7 @@ function submitQuiz() {
 }
 
 // The form's submit event fires when the Submit button is clicked.
+// Wrapped in "if (form)" so it only runs on the quiz page.
 if (form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();       // stop the browser from reloading the page
@@ -254,6 +253,7 @@ function resetQuiz() {
 }
 
 // Both the Reset button (in the form) and the Retake button (in the results) do the same thing.
+// Wrapped in "if (form)" so it only runs on the quiz page.
 if (form) {
   document.getElementById("reset-btn").addEventListener("click", resetQuiz);
   document.getElementById("retake-btn").addEventListener("click", resetQuiz);
