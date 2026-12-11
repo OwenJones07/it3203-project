@@ -6,8 +6,11 @@
   <title>Home | Understanding Information Technology</title>
   <!-- Link to the single shared stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Single shared script: mobile menu on every page, plus the quiz logic on quiz.html. defer waits until the HTML is loaded. -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
+
 <!-- Site header -->
 <header>
   <h1>Understanding Information Technology</h1>
@@ -15,6 +18,8 @@
 
 <!-- Main menu: must be identical on every page -->
 <nav>
+  <!-- Menu button: only visible on small screens (see styles.css). script.js opens and closes the list. -->
+  <button class="nav-toggle" aria-expanded="false">Menu</button>
   <ul>
     <li><a href="index.html" class="active" aria-current="page">Home</a></li>
     <li><a href="what-is-it.html">What Is IT?</a></li>
@@ -68,7 +73,7 @@
     </ul>
   </section>
 
-  <!-- Image -->
+  <!-- Image: scales down on small screens (img rule in styles.css) -->
   <img src="images/it-stock-image.jpg" alt="Image of a computer with a coding IDE open. Image by Christopher Gower on Unsplash.">
 </main>
 
@@ -77,5 +82,6 @@
   <p>This website is a class project for IT 3203.
     <a href="https://ksuweb.github.io/IT3203/">Class website</a></p>
 </footer>
+
 </body>
 </html>
