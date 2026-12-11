@@ -1,437 +1,262 @@
-/* IT 3203 Milestone 2 - styles.css: the single stylesheet shared by all seven pages.
+/* script.js - site-wide JavaScript (Milestone 2)
+   (CHANGED: renamed from quiz.js. It now holds the mobile menu code for every page
+   plus the quiz code, which only runs on quiz.html.)
+   Search for "NEW" or "CHANGED" to find every edit made for Milestone 2. */
 
-   Sections:
-   0. Box sizing (NEW)
-   1. Base styles
-   2. Page layout (header, main, footer)
-   3. Navigation
-   4. Headings and text
-   5. Cards, table of contents, and grid
-   6. Tables
-   7. Images
-   8. Quiz page (timer, questions, form controls, buttons, results)
-   8b. Tables wrapper, menu button, About, References (NEW)
-   9. Responsive adjustments (CHANGED)
-
-   Search for "NEW" or "CHANGED" to find every edit made for Milestone 2.
-*/
-
-
-/* ========== 0. BOX SIZING ========== */
-
-/* Makes padding and borders count inside an element's width so nothing overflows */
-*, *::before, *::after {
-  box-sizing: border-box;
+/* ---------- Mobile menu (NEW, runs on every page) ---------- */
+// Opens and closes the menu when the Menu button is pressed on small screens.
+// The "if" check keeps this safe on any page that doesn't have the button.
+const toggle = document.querySelector(".nav-toggle");
+const navList = document.querySelector("nav ul");
+if (toggle && navList) {
+  toggle.addEventListener("click", function () {
+    const open = navList.classList.toggle("open");   // adds/removes the "open" class
+    toggle.setAttribute("aria-expanded", open);      // tells screen readers the menu state
+  });
 }
 
+/* ---------- Settings ---------- */
+// The quiz is limited to 10 minutes, stored in seconds.
+const TIME_LIMIT_SECONDS = 10 * 60;
 
-/* ========== 1. BASE STYLES ========== */
+// Percent needed to pass.
+const PASS_PERCENT = 70;
 
-/* Sets the font, text color, and page background for the whole site. Margin 0 removes the browser's default gap. */
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  color: #222;
-  background-color: #f4f6f8;
-  margin: 0;
+/* ---------- Answer key ----------
+   One object per question.
+   type:        "text" (fill-in-the-blank), "single" (radio), or "multi" (checkboxes)
+   answers:     the accepted answers, all lowercase. Text questions can accept several variations.
+   display:     the correct answer in readable form, shown on the results screen
+   explanation: one sentence shown after submission */
+const questions = [
+  {
+    id: "q1", type: "text", answers: ["infrastructure"],
+    display: "Infrastructure",
+    explanation: "Infrastructure is the set of systems IT professionals manage so an organization can function."
+  },
+  {
+    id: "q2", type: "text", answers: ["deployment"],
+    display: "Deployment",
+    explanation: "Deployment is a practical IT task: setting up software or systems so users can use them."
+  },
+  {
+    id: "q3", type: "text", answers: ["machinery"],
+    display: "Machinery",
+    explanation: "The ACM is the professional society that describes the computing disciplines."
+  },
+  {
+    id: "q4", type: "single", answers: ["b"],
+    display: "Computer Science",
+    explanation: "CS emphasizes the principles of computation, such as algorithms and data structures."
+  },
+  {
+    id: "q5", type: "single", answers: ["c"],
+    display: "Computer Engineering",
+    explanation: "Computer engineers design processors, embedded systems, and computer systems."
+  },
+  {
+    id: "q6", type: "single", answers: ["a"],
+    display: "Analyzing stored data to predict customer behavior",
+    explanation: "Data Science extracts insights from data, while IT keeps the database available and secure."
+  },
+  {
+    id: "q7", type: "single", answers: ["c"],
+    display: "Implementing, managing, and supporting technology in real-world environments",
+    explanation: "IT is the practical field of making technology work for people and organizations."
+  },
+  {
+    id: "q8", type: "multi", answers: ["a", "b", "d"],
+    display: "Networks, Cybersecurity, Databases",
+    explanation: "These are all IT areas. Processor design belongs to Computer Engineering."
+  },
+  {
+    id: "q9", type: "multi", answers: ["a", "c"],
+    display: "Troubleshooting hardware and software problems; Configuring computers for users",
+    explanation: "Troubleshooting and configuring systems are core IT work. Algorithms are CS and embedded hardware is CE."
+  },
+  {
+    id: "q10", type: "single", answers: ["false"],
+    display: "False",
+    explanation: "The site presents these fields as pieces of one connected computing ecosystem."
+  }
+];
+
+/* ---------- Page elements ---------- */
+// On pages without a quiz, these are all null, which is why the quiz code below is guarded with "if (form)".
+const form = document.getElementById("quiz-form");
+const timeLeftEl = document.getElementById("time-left");
+const resultsSection = document.getElementById("results");
+const resultStatusEl = document.getElementById("result-status");
+const totalScoreEl = document.getElementById("total-score");
+const timeSpentEl = document.getElementById("time-spent");
+const resultsListEl = document.getElementById("results-list");
+
+/* ---------- Timer ---------- */
+let startTime = Date.now();     // when the quiz started, used to measure time spent (reset on retake)
+let timerId = null;             // holds the interval so we can stop it later
+let submitted = false;          // prevents grading twice (manual submit + timer running out)
+
+// Turns a number of seconds into text like "9:05".
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return minutes + ":" + String(seconds).padStart(2, "0");
 }
 
+// Runs once per second: updates the display and auto-submits at zero.
+function tick() {
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const remaining = Math.max(TIME_LIMIT_SECONDS - elapsed, 0);
+  timeLeftEl.textContent = formatTime(remaining);
+  document.getElementById("timer").classList.toggle("low-time", remaining <= 60);
 
-/* ========== 2. PAGE LAYOUT ========== */
-
-/* Header: dark blue banner with white centered text. Padding gives the title breathing room. */
-header {
-  background-color: #1f3a5f;
-  color: white;
-  padding: 1.5rem;
-  text-align: center;
-}
-
-/* Main content: max-width keeps lines readable, and auto side margins center the content on the page. */
-main {
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-
-/* Footer: matches the header color so the page feels bookended. Holds the class project note. */
-footer {
-  background-color: #1f3a5f;
-  color: white;
-  padding: 1rem;
-  text-align: center;
-}
-
-
-/* ========== 3. NAVIGATION ========== */
-
-/* Menu layout: flexbox puts the links in one centered row. flex-wrap lets the links drop to a new line on small screens instead of overflowing. Gap spaces them out, and list-style none removes the bullets. */
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1rem;
-  list-style: none;
-  margin: 0;
-  padding: 0.75rem;
-  background-color: #2c5282;
-}
-
-/* Menu links: white text with the underline removed. Padding makes each link a bigger, easier click target. */
-nav a {
-  color: white;
-  text-decoration: none;
-  padding: 0.5rem 1rem;
-}
-
-/* Hover and keyboard focus share one style so mouse and keyboard users get the same feedback. */
-nav a:hover,
-nav a:focus {
-  background-color: #63b3ed;
-  color: #111;
-}
-
-/* Current page: bold and underlined so visitors know which page they are on. */
-nav a.active {
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-
-/* ========== 4. HEADINGS AND TEXT ========== */
-
-/* Section headings: colored text with a bottom border to separate sections visually. */
-h2 {
-  color: #1f3a5f;
-  border-bottom: 2px solid #1f3a5f;
-  padding-bottom: 0.3rem;
-}
-
-
-/* ========== 5. CARDS, TABLE OF CONTENTS, AND GRID ========== */
-
-/* Card (class selector): white box with a border and rounded corners that groups one concept or idea. */
-.card {
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 1rem;
-}
-
-/* Table of contents (ID selector): shaded box with a left border so it stands out on the home page. */
-#toc {
-  background-color: #e2e8f0;
-  padding: 1rem;
-  border-left: 5px solid #1f3a5f;
-}
-
-/* Grid layout: auto-fit and minmax let the cards reflow into fewer columns on small screens without extra code. */
-.concept-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-}
-
-
-/* ========== 6. TABLES ========== */
-
-/* Tables: border-collapse removes double borders, and width 100% makes the table fill the content area. */
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-/* Table cells: borders and padding keep the data readable, with left-aligned text. */
-th, td {
-  border: 1px solid #999;
-  padding: 0.5rem;
-  text-align: left;
-}
-
-/* Table headers: dark background with white text so the header row stands out. */
-th {
-  background-color: #1f3a5f;
-  color: white;
-}
-
-
-/* ========== 7. IMAGES ========== */
-
-/* max-width 100% stops images from overflowing the page, and height auto keeps the proportions. */
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-
-/* ========== 8. QUIZ PAGE ========== */
-
-/* --- Timer --- */
-
-/* Stays visible at the top of the screen while scrolling through the questions. */
-#timer {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background-color: #1f3a5f;
-  color: white;
-  font-weight: bold;
-  text-align: center;
-  padding: 0.6rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-/* Warning color: script.js adds this class when 60 seconds or less remain. (CHANGED: file renamed from quiz.js) */
-#timer.low-time {
-  background-color: #c53030;
-}
-
-/* --- Question cards --- */
-
-/* Each question is a white card with spacing so questions are easy to tell apart. */
-.question {
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  padding: 1rem;
-}
-
-/* Legend: styled as a small pill label sitting on the top border of each card. */
-.question legend {
-  background-color: #1f3a5f;
-  color: white;
-  font-weight: bold;
-  padding: 0.2rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-}
-
-/* --- Form controls --- */
-
-/* Radio/checkbox options: each sits on its own line. The fill-in-the-blank labels have a "for" attribute, so :not([for]) skips them and they keep flowing with their text box. */
-.question label:not([for]) {
-  display: block;
-  margin: 0.4rem 0;
-  padding: 0.4rem 0.6rem;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-/* (CHANGED: the old plain hover rule was removed here. The hover highlight now lives in section 8b inside a hover media query.) */
-
-/* Fill-in-the-blank text boxes: bordered, rounded, and sized to fit short answers. */
-.question input[type="text"] {
-  width: 12rem;
-  max-width: 100%;
-  padding: 0.4rem 0.6rem;
-  border: 2px solid #a0aec0;
-  border-radius: 6px;
-  font-size: 1rem;
-}
-
-/* Focus: a clear outline so keyboard and mouse users can see which control is active. */
-.question input[type="text"]:focus {
-  outline: none;
-  border-color: #2c5282;
-  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.5);
-}
-
-/* Radio buttons and checkboxes: larger and tinted to match the site colors. */
-.question input[type="radio"],
-.question input[type="checkbox"] {
-  accent-color: #2c5282;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-right: 0.5rem;
-  vertical-align: middle;
-}
-
-/* Locked state after submitting: the "not-allowed" cursor shows the answers can't change. */
-.question input:disabled {
-  cursor: not-allowed;
-}
-
-/* --- Buttons --- */
-
-/* Button row: flexbox with wrapping so the buttons stack on small screens. */
-.quiz-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin: 1.5rem 0;
-}
-
-/* Shared look for all three quiz buttons. */
-#submit-btn,
-#reset-btn,
-#retake-btn {
-  font-size: 1rem;
-  font-weight: bold;
-  padding: 0.7rem 1.5rem;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-/* Primary actions (Submit, Retake): solid blue. */
-#submit-btn,
-#retake-btn {
-  background-color: #2c5282;
-  color: white;
-  border: 2px solid #2c5282;
-}
-
-#submit-btn:hover,
-#retake-btn:hover {
-  background-color: #1f3a5f;
-}
-
-/* Secondary action (Reset): outlined so it looks less prominent than Submit. */
-#reset-btn {
-  background-color: white;
-  color: #2c5282;
-  border: 2px solid #2c5282;
-}
-
-#reset-btn:hover {
-  background-color: #e2e8f0;
-}
-
-/* Disabled buttons (Submit after grading): grayed out. */
-button:disabled {
-  background-color: #cbd5e0;
-  border-color: #cbd5e0;
-  color: #718096;
-  cursor: not-allowed;
-}
-
-/* --- Results --- */
-
-/* Spacing above so the results separate from the form. */
-#results {
-  margin-top: 2rem;
-}
-
-/* Green for correct/pass, red for incorrect/fail. Color is paired with text so the meaning doesn't depend on color alone. */
-.correct { color: #276749; }
-.incorrect { color: #c53030; }
-
-/* PASS/FAIL banner text. */
-#result-status {
-  font-size: 1.4rem;
-  font-weight: bold;
-}
-
-/* One card per question in the breakdown, with a thick left border colored by result. */
-.result-item {
-  background-color: white;
-  border: 1px solid #ccc;
-  border-left-width: 6px;
-  border-radius: 8px;
-  margin-bottom: 0.75rem;
-  padding: 0.75rem 1rem;
-}
-
-.result-item.correct { border-left-color: #38a169; }
-.result-item.incorrect { border-left-color: #e53e3e; }
-
-
-/* ========== 8b. TABLES WRAPPER, MENU BUTTON, ABOUT, REFERENCES ========== */
-
-/* Wide tables scroll sideways inside their own box instead of breaking the page */
-.table-wrap {
-  overflow-x: auto;
-}
-.table-wrap table {
-  min-width: 32rem;   /* keeps columns readable while the box scrolls */
-}
-
-/* Menu button: hidden on large screens, shown on phones (see section 9) */
-.nav-toggle {
-  display: none;
-  width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
-  font-weight: bold;
-  background-color: #2c5282;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-/* References: long URLs break onto the next line instead of overflowing */
-.works-cited a,
-.resource-list a {
-  overflow-wrap: anywhere;
-}
-
-/* References: first line flush left, wrapped lines indented (bibliography style) */
-.works-cited li {
-  padding-left: 2rem;
-  text-indent: -2rem;
-  margin-bottom: 0.75rem;
-}
-
-/* About page: photo and text sit side by side, and stack when there isn't room */
-.about-layout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: center;
-}
-.profile-photo {
-  max-width: 200px;
-  border-radius: 50%;
-}
-
-/* Only highlight options on hover for devices that really hover (not touch screens).
-   Replaces the old plain hover rule that used to sit in the quiz section. */
-@media (hover: hover) {
-  .question label:not([for]):hover {
-    background-color: #e2e8f0;
+  if (remaining === 0) {
+    submitQuiz();
   }
 }
 
-
-/* ========== 9. RESPONSIVE ADJUSTMENTS ========== */
-
-/* Tablets and phones (600px and narrower): menu collapses behind the button */
-@media (max-width: 600px) {
-  .nav-toggle {
-    display: block;
-  }
-  nav ul {
-    display: none;            /* hidden until the button is pressed */
-    flex-direction: column;
-  }
-  nav ul.open {
-    display: flex;            /* script.js adds "open" when the button is clicked */
-  }
-  nav a {
-    display: block;
-    padding: 0.75rem;         /* about 44px tall, a comfortable tap size */
-  }
+// CHANGED: only start the timer on the quiz page, and show 10:00 right away.
+if (form) {
+  timeLeftEl.textContent = formatTime(TIME_LIMIT_SECONDS);
+  timerId = setInterval(tick, 1000);
 }
 
-/* Phones (480px and narrower): bigger touch targets and full-width buttons */
-@media (max-width: 480px) {
-  main {
-    padding: 0 0.5rem;
+/* ---------- Grading helpers ---------- */
+
+// Reads what the user entered for one question.
+// Text: the typed string (trimmed, lowercase). Radio: the chosen value or "". Checkboxes: an array of values.
+function getUserAnswer(q) {
+  if (q.type === "text") {
+    return form.elements[q.id].value.trim().toLowerCase();
   }
-  .question label:not([for]) {
-    padding: 0.75rem;         /* easier to tap */
+  const checked = form.querySelectorAll('input[name="' + q.id + '"]:checked');
+  if (q.type === "single") {
+    return checked.length > 0 ? checked[0].value : "";
   }
-  .question input[type="text"] {
-    width: 100%;              /* fill-in boxes use the full row */
+  return Array.from(checked).map(function (box) { return box.value; });
+}
+
+// Returns true if the user's answer matches the key.
+function isCorrect(q, userAnswer) {
+  if (q.type === "multi") {
+    // Must pick every correct box and nothing else (all-or-nothing).
+    return userAnswer.length === q.answers.length &&
+           userAnswer.every(function (v) { return q.answers.includes(v); });
   }
-  .quiz-buttons {
-    flex-direction: column;   /* stack the buttons */
+  return q.answers.includes(userAnswer);
+}
+
+// Builds readable text for what the user picked, for the results screen.
+function describeUserAnswer(q) {
+  if (q.type === "text") {
+    const typed = form.elements[q.id].value.trim();
+    return typed === "" ? "(left blank)" : typed;
   }
-  #submit-btn,
-  #reset-btn,
-  #retake-btn {
-    width: 100%;
-    padding: 0.9rem;
-  }
+  const checked = form.querySelectorAll('input[name="' + q.id + '"]:checked');
+  if (checked.length === 0) return "(no answer)";
+  return Array.from(checked).map(function (input) {
+    return input.parentElement.textContent.trim();   // the label text next to the input
+  }).join("; ");
+}
+
+/* ---------- Submitting ---------- */
+function submitQuiz() {
+  if (submitted) return;        // ignore repeat calls
+  submitted = true;
+  clearInterval(timerId);       // stop the countdown
+
+  const secondsSpent = Math.min(
+    Math.floor((Date.now() - startTime) / 1000),
+    TIME_LIMIT_SECONDS
+  );
+
+  // Grade every question, 1 point each.
+  let score = 0;
+  resultsListEl.innerHTML = "";   // clear any old results
+
+  questions.forEach(function (q, index) {
+    const correct = isCorrect(q, getUserAnswer(q));
+    if (correct) score++;
+
+    // Build one result card for this question.
+    const item = document.createElement("div");
+    item.className = "result-item " + (correct ? "correct" : "incorrect");
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Question " + (index + 1) + ": " +
+      (correct ? "Correct (1/1)" : "Incorrect (0/1)");
+
+    const yours = document.createElement("p");
+    yours.textContent = "Your answer: " + describeUserAnswer(q);
+
+    const right = document.createElement("p");
+    right.textContent = "Correct answer: " + q.display;
+
+    const why = document.createElement("p");
+    why.textContent = q.explanation;
+
+    item.append(heading, yours, right, why);
+    resultsListEl.appendChild(item);
+  });
+
+  // Overall result.
+  const percent = Math.round((score / questions.length) * 100);
+  const passed = percent >= PASS_PERCENT;
+
+  resultStatusEl.textContent = passed ? "PASS" : "FAIL";
+  resultStatusEl.className = passed ? "correct" : "incorrect";
+  totalScoreEl.textContent = score + " / " + questions.length + " (" + percent + "%)";
+  timeSpentEl.textContent = formatTime(secondsSpent);
+
+  // Lock the inputs so answers can't change after grading (resetQuiz unlocks them again). (CHANGED: comment updated)
+  Array.from(form.elements).forEach(function (el) {
+    if (el.id !== "reset-btn") el.disabled = true;
+  });
+
+  resultsSection.hidden = false;
+  resultsSection.scrollIntoView({ behavior: "smooth" });
+}
+
+// The form's submit event fires when the Submit button is clicked.
+// CHANGED: wrapped in "if (form)" so it only runs on the quiz page.
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();       // stop the browser from reloading the page
+    submitQuiz();
+  });
+}
+
+/* ---------- Reset / Retake ---------- */
+// Clears all answers and results, unlocks the form, and restarts the 10-minute timer.
+function resetQuiz() {
+  // Unlock every input and button (they were disabled after submitting).
+  Array.from(form.elements).forEach(function (el) {
+    el.disabled = false;
+  });
+
+  form.reset();                         // clears text boxes, radio buttons, and checkboxes
+
+  // Hide and empty the results area.
+  resultsSection.hidden = true;
+  resultsListEl.innerHTML = "";
+  resultStatusEl.textContent = "";
+  resultStatusEl.className = "";
+  totalScoreEl.textContent = "";
+  timeSpentEl.textContent = "";
+
+  // Restart the timer from the full time limit.
+  clearInterval(timerId);
+  submitted = false;
+  startTime = Date.now();
+  timeLeftEl.textContent = formatTime(TIME_LIMIT_SECONDS);
+  timerId = setInterval(tick, 1000);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });   // back to the top of the quiz
+}
+
+// Both the Reset button (in the form) and the Retake button (in the results) do the same thing.
+// CHANGED: wrapped in "if (form)" so it only runs on the quiz page.
+if (form) {
+  document.getElementById("reset-btn").addEventListener("click", resetQuiz);
+  document.getElementById("retake-btn").addEventListener("click", resetQuiz);
 }
