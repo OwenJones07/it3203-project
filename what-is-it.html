@@ -6,6 +6,8 @@
   <title>What Is IT? | Understanding Information Technology</title>
   <!-- Link to the single shared stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Single shared script: mobile menu on every page, plus the quiz logic on quiz.html. defer waits until the HTML is loaded. -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -16,6 +18,8 @@
 
 <!-- Main menu: identical on every page -->
 <nav>
+  <!-- Menu button: only visible on small screens (see styles.css). script.js opens and closes the list. -->
+  <button class="nav-toggle" aria-expanded="false">Menu</button>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="what-is-it.html" class="active" aria-current="page">What Is IT?</a></li>
@@ -63,39 +67,41 @@
     <li>Technical support</li>
   </ul>
 
-  <!-- Table: example IT tasks -->
+  <!-- Table: example IT tasks. The wrapper lets the table scroll sideways on small screens. -->
   <h2>IT in Practice</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Area</th>
-        <th>Example task</th>
-        <th>Who benefits</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Networks</td>
-        <td>Managing a network so an organization's systems stay connected</td>
-        <td>Everyone who uses the network</td>
-      </tr>
-      <tr>
-        <td>Hardware and operating systems</td>
-        <td>Configuring computers and troubleshooting hardware and software problems</td>
-        <td>Employees and students using those computers</td>
-      </tr>
-      <tr>
-        <td>Databases</td>
-        <td>Making sure a company's database is available, secure, and functioning properly</td>
-        <td>The organization and its customers</td>
-      </tr>
-      <tr>
-        <td>Deployment and support</td>
-        <td>Deploying an application and making sure users can access it</td>
-        <td>Employees and customers</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Example task</th>
+          <th>Who benefits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Networks</td>
+          <td>Managing a network so an organization's systems stay connected</td>
+          <td>Everyone who uses the network</td>
+        </tr>
+        <tr>
+          <td>Hardware and operating systems</td>
+          <td>Configuring computers and troubleshooting hardware and software problems</td>
+          <td>Employees and students using those computers</td>
+        </tr>
+        <tr>
+          <td>Databases</td>
+          <td>Making sure a company's database is available, secure, and functioning properly</td>
+          <td>The organization and its customers</td>
+        </tr>
+        <tr>
+          <td>Deployment and support</td>
+          <td>Deploying an application and making sure users can access it</td>
+          <td>Employees and customers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
   <!-- Personal section -->
   <h2>Why I Chose IT</h2>
