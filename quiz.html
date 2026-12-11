@@ -6,8 +6,8 @@
   <title>Quiz | Understanding Information Technology</title>
   <!-- Link to the single shared stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
-  <!-- Quiz logic (written in a later step). defer waits until the HTML is loaded. -->
-  <script src="js/quiz.js" defer></script>
+  <!-- Single shared script: mobile menu on every page, plus the quiz logic on quiz.html. defer waits until the HTML is loaded. -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -18,6 +18,8 @@
 
 <!-- Main menu: identical on every page (Quiz link added) -->
 <nav>
+  <!-- Menu button: only visible on small screens (see styles.css). script.js opens and closes the list. -->
+  <button class="nav-toggle" aria-expanded="false">Menu</button>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="what-is-it.html">What Is IT?</a></li>
@@ -53,7 +55,7 @@
       </p>
     </fieldset>
 
-    <!-- Q2: fill-in-the-blank -->
+    <!-- Q2: fill-in-the-blank (text input) -->
     <fieldset class="question" id="question-2">
       <legend>Question 2</legend>
       <p>
@@ -63,7 +65,7 @@
       </p>
     </fieldset>
 
-    <!-- Q3: fill-in-the-blank -->
+    <!-- Q3: fill-in-the-blank (text input) -->
     <fieldset class="question" id="question-3">
       <legend>Question 3</legend>
       <p>
@@ -149,8 +151,8 @@
 
   </form>
 
-  <!-- Results area: hidden until the quiz is submitted. JavaScript fills in the spans and list. -->
-  <section id="results" hidden>
+  <!-- Results area: hidden until the quiz is submitted. JavaScript fills in the spans and list. aria-live lets screen readers announce the score. -->
+  <section id="results" aria-live="polite" hidden>
     <h2>Your Results</h2>
     <p id="result-status"></p>
     <p>Total score: <span id="total-score"></span></p>
