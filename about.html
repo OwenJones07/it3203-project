@@ -6,6 +6,8 @@
   <title>About | Understanding Information Technology</title>
   <!-- Link to the single shared stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Single shared script: mobile menu on every page, plus the quiz logic on quiz.html. defer waits until the HTML is loaded. -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -16,6 +18,8 @@
 
 <!-- Main menu: identical on every page -->
 <nav>
+  <!-- Menu button: only visible on small screens (see styles.css). script.js opens and closes the list. -->
+  <button class="nav-toggle" aria-expanded="false">Menu</button>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="what-is-it.html">What Is IT?</a></li>
@@ -29,18 +33,25 @@
 
 <main>
 
-  <!-- Introduction -->
+  <!-- Introduction. about-layout puts a photo beside the text on wide screens and stacks them on phones. -->
   <h2>About Me</h2>
-  <p>
-    Hi, I'm Owen Jones, an Information Technology student at Kennesaw State
-    University. I started college as a Computer Game Design and Development major,
-    but two summers interning with my former high school's IT department showed me
-    that I enjoy the practical, real-world problem solving of IT.
-  </p>
-  <p>
-    Outside of class, I play a lot of video games and enjoy drawing and painting. I
-    would rather express my creativity through those hobbies than through my job.
-  </p>
+  <div class="about-layout">
+    <!-- When you have a photo, uncomment this line and fix the filename and alt text:
+    <img class="profile-photo" src="images/your-photo.jpg" alt="Photo of Owen Jones">
+    -->
+    <div>
+      <p>
+        Hi, I'm Owen Jones, an Information Technology student at Kennesaw State
+        University. I started college as a Computer Game Design and Development major,
+        but two summers interning with my former high school's IT department showed me
+        that I enjoy the practical, real-world problem solving of IT.
+      </p>
+      <p>
+        Outside of class, I play a lot of video games and enjoy drawing and painting. I
+        would rather express my creativity through those hobbies than through my job.
+      </p>
+    </div>
+  </div>
 
   <!-- Mini resume -->
   <h2>Mini Resume</h2>
@@ -79,9 +90,10 @@
   <p>
     This website is a project for IT 3203. It started as my first research
     assignment, which compared Information Technology to Computer Science, Computer
-    Engineering, Software Engineering, and Data Science. This first milestone turns
-    that research into a basic website with HTML and CSS, and I will add more
-    content and features in the next milestones.
+    Engineering, Software Engineering, and Data Science. It has since grown into a
+    multi-page, mobile-friendly website with a self-assessment quiz. The layout, menu,
+    tables, images, and quiz form all adjust to different screen sizes, so the site
+    works on phones, tablets, and desktops.
   </p>
 
 </main>
