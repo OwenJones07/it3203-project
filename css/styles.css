@@ -180,7 +180,7 @@ img {
   margin-bottom: 1rem;
 }
 
-/* Warning color: script.js adds this class when 60 seconds or less remain. (CHANGED: file renamed from quiz.js) */
+/* Warning color: script.js adds this class when 60 seconds or less remain. */
 #timer.low-time {
   background-color: #c53030;
 }
@@ -216,8 +216,6 @@ img {
   border-radius: 6px;
   cursor: pointer;
 }
-
-/* (CHANGED: the old plain hover rule was removed here. The hover highlight now lives in section 8b inside a hover media query.) */
 
 /* Fill-in-the-blank text boxes: bordered, rounded, and sized to fit short answers. */
 .question input[type="text"] {
@@ -272,7 +270,7 @@ img {
   cursor: pointer;
 }
 
-/* Primary actions (Submit, Retake): solid blue. */
+/* Primary actions */
 #submit-btn,
 #retake-btn {
   background-color: #2c5282;
@@ -285,7 +283,7 @@ img {
   background-color: #1f3a5f;
 }
 
-/* Secondary action (Reset): outlined so it looks less prominent than Submit. */
+/* Secondary action */
 #reset-btn {
   background-color: white;
   color: #2c5282;
@@ -296,7 +294,7 @@ img {
   background-color: #e2e8f0;
 }
 
-/* Disabled buttons (Submit after grading): grayed out. */
+/* Disabled buttons */
 button:disabled {
   background-color: #cbd5e0;
   border-color: #cbd5e0;
