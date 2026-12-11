@@ -10,8 +10,9 @@
    6. Tables
    7. Images
    8. Quiz page (timer, questions, form controls, buttons, results)
-   8b. Tables wrapper, menu button, About, References
+   8b. Table wrapper, menu button, About, References
    9. Responsive adjustments
+
 */
 
 
@@ -270,7 +271,7 @@ img {
   cursor: pointer;
 }
 
-/* Primary actions */
+/* Primary actions (Submit, Retake): solid blue. */
 #submit-btn,
 #retake-btn {
   background-color: #2c5282;
@@ -283,7 +284,7 @@ img {
   background-color: #1f3a5f;
 }
 
-/* Secondary action */
+/* Secondary action (Reset): outlined so it looks less prominent than Submit. */
 #reset-btn {
   background-color: white;
   color: #2c5282;
@@ -294,7 +295,7 @@ img {
   background-color: #e2e8f0;
 }
 
-/* Disabled buttons */
+/* Disabled buttons (Submit after grading): grayed out. */
 button:disabled {
   background-color: #cbd5e0;
   border-color: #cbd5e0;
@@ -333,7 +334,7 @@ button:disabled {
 .result-item.incorrect { border-left-color: #e53e3e; }
 
 
-/* ========== 8b. TABLES WRAPPER, MENU BUTTON, ABOUT, REFERENCES ========== */
+/* ========== 8b. TABLE WRAPPER, MENU BUTTON, ABOUT, REFERENCES ========== */
 
 /* Wide tables scroll sideways inside their own box instead of breaking the page */
 .table-wrap {
@@ -381,8 +382,7 @@ button:disabled {
   border-radius: 50%;
 }
 
-/* Only highlight options on hover for devices that really hover (not touch screens).
-   Replaces the old plain hover rule that used to sit in the quiz section. */
+/* Only highlight options on hover for devices that really hover (not touch screens). */
 @media (hover: hover) {
   .question label:not([for]):hover {
     background-color: #e2e8f0;
