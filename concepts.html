@@ -6,6 +6,8 @@
   <title>Key Concepts | Understanding Information Technology</title>
   <!-- Link to the single shared stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Single shared script: mobile menu on every page, plus the quiz logic on quiz.html. defer waits until the HTML is loaded. -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -16,6 +18,8 @@
 
 <!-- Main menu: identical on every page -->
 <nav>
+  <!-- Menu button: only visible on small screens (see styles.css). script.js opens and closes the list. -->
+  <button class="nav-toggle" aria-expanded="false">Menu</button>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="what-is-it.html">What Is IT?</a></li>
@@ -32,7 +36,7 @@
   <h2>Key Concepts</h2>
   <p>These are the main ideas behind how I understand Information Technology.</p>
 
-  <!-- Grid container: all cards go inside this one div -->
+  <!-- Grid container: all cards go inside this one div. The grid reflows into fewer columns on small screens. -->
   <div class="concept-grid">
 
     <div class="card">
