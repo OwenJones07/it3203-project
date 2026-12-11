@@ -6,6 +6,8 @@
   <title>Related Fields | Understanding Information Technology</title>
   <!-- Link to the single shared stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Single shared script: mobile menu on every page, plus the quiz logic on quiz.html. defer waits until the HTML is loaded. -->
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -16,6 +18,8 @@
 
 <!-- Main menu: identical on every page -->
 <nav>
+  <!-- Menu button: only visible on small screens (see styles.css). script.js opens and closes the list. -->
+  <button class="nav-toggle" aria-expanded="false">Menu</button>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="what-is-it.html">What Is IT?</a></li>
@@ -37,43 +41,45 @@
     area of focus.
   </p>
 
-  <!-- Comparison table -->
-  <table>
-    <thead>
-      <tr>
-        <th>Field</th>
-        <th>Main focus</th>
-        <th>Typical work</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Information Technology</td>
-        <td>Implementing, managing, securing, and supporting technology in real-world environments</td>
-        <td>Configuring computers, managing networks, deploying systems, troubleshooting</td>
-      </tr>
-      <tr>
-        <td>Computer Science</td>
-        <td>The principles and theory of computation</td>
-        <td>Algorithms, data structures, programming, artificial intelligence</td>
-      </tr>
-      <tr>
-        <td>Computer Engineering</td>
-        <td>The relationship between hardware and software</td>
-        <td>Processors, embedded systems, computer systems design</td>
-      </tr>
-      <tr>
-        <td>Software Engineering</td>
-        <td>Developing reliable and maintainable software</td>
-        <td>Requirements, architecture, programming, testing</td>
-      </tr>
-      <tr>
-        <td>Data Science</td>
-        <td>Extracting knowledge and insights from data</td>
-        <td>Statistics, machine learning, analysis</td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- Comparison table. The wrapper lets the table scroll sideways on small screens. -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Main focus</th>
+          <th>Typical work</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Information Technology</td>
+          <td>Implementing, managing, securing, and supporting technology in real-world environments</td>
+          <td>Configuring computers, managing networks, deploying systems, troubleshooting</td>
+        </tr>
+        <tr>
+          <td>Computer Science</td>
+          <td>The principles and theory of computation</td>
+          <td>Algorithms, data structures, programming, artificial intelligence</td>
+        </tr>
+        <tr>
+          <td>Computer Engineering</td>
+          <td>The relationship between hardware and software</td>
+          <td>Processors, embedded systems, computer systems design</td>
+        </tr>
+        <tr>
+          <td>Software Engineering</td>
+          <td>Developing reliable and maintainable software</td>
+          <td>Requirements, architecture, programming, testing</td>
+        </tr>
+        <tr>
+          <td>Data Science</td>
+          <td>Extracting knowledge and insights from data</td>
+          <td>Statistics, machine learning, analysis</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
   <!-- One section per field -->
   <h2>Computer Science</h2>
