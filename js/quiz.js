@@ -3,7 +3,7 @@
    plus the quiz code, which only runs on quiz.html.)
    Search for "NEW" or "CHANGED" to find every edit made for Milestone 2. */
 
-/* ---------- Mobile menu (NEW, runs on every page) ---------- */
+/* ---------- Mobile menu ---------- */
 // Opens and closes the menu when the Menu button is pressed on small screens.
 // The "if" check keeps this safe on any page that doesn't have the button.
 const toggle = document.querySelector(".nav-toggle");
@@ -208,7 +208,7 @@ function submitQuiz() {
   totalScoreEl.textContent = score + " / " + questions.length + " (" + percent + "%)";
   timeSpentEl.textContent = formatTime(secondsSpent);
 
-  // Lock the inputs so answers can't change after grading (resetQuiz unlocks them again). (CHANGED: comment updated)
+  // Lock the inputs so answers can't change after grading (resetQuiz unlocks them again).
   Array.from(form.elements).forEach(function (el) {
     if (el.id !== "reset-btn") el.disabled = true;
   });
@@ -218,7 +218,6 @@ function submitQuiz() {
 }
 
 // The form's submit event fires when the Submit button is clicked.
-// CHANGED: wrapped in "if (form)" so it only runs on the quiz page.
 if (form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();       // stop the browser from reloading the page
@@ -255,7 +254,6 @@ function resetQuiz() {
 }
 
 // Both the Reset button (in the form) and the Retake button (in the results) do the same thing.
-// CHANGED: wrapped in "if (form)" so it only runs on the quiz page.
 if (form) {
   document.getElementById("reset-btn").addEventListener("click", resetQuiz);
   document.getElementById("retake-btn").addEventListener("click", resetQuiz);
